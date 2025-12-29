@@ -51,9 +51,7 @@ function App() {
         backgroundColor: darkMode
           ? COLORS.dark.background
           : COLORS.light.background,
-        color: darkMode ? COLORS.dark.text : COLORS.light.text,
-      }}
-    >
+        color: darkMode ? COLORS.dark.text : COLORS.light.tex
       {/* Progress Bar */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-1 z-50 origin-left"
