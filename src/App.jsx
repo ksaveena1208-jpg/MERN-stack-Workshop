@@ -1,79 +1,126 @@
-import React, { useState, useEffect } from "react";
-import { motion, useScroll, useSpring } from "motion/react";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Contact from "./components/Contact";
-import { COLORS } from "./constants";
+import { motion } from "motion/react";
+import { PERSONAL_INFO, COLORS, ANIMATIONS } from "../constants";
 
-function App() {
-  // Dark mode state
-  const [darkMode, setDarkMode] = useState(() => {
-    const prefersDark =
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches;
-    return prefersDark;
-  });
-
-  // Scroll progress bar
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001,
-  });
-
-  // Toggle dark mode
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-    if (!darkMode) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  };
-
-  // Sync DOM with dark mode state
-  useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, [darkMode]);
-
+const About = ({ darkMode }) => {
   return (
-    <div
-      className={`min-h-screen transition-colors duration-300 ease-in-out font-sans`}
+    <section
+      id="about"
+      className="py-20 md:py-32"
       style={{
-        backgroundColor: darkMode
-          ? COLORS.dark.background
-          : COLORS.light.background,
-        color: darkMode ? COLORS.dark.text : COLORS.light.tex
-      {/* Progress Bar */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-1 z-50 origin-left"
-        style={{
-          scaleX,
-          backgroundColor: darkMode
-            ? COLORS.dark.primary
-            : COLORS.light.primary,
-        }}
-      />
+        backgroundColor: darkMode ? COLORS.dark.surface : COLORS.light.surface,
+        color: darkMode ? COLORS.dark.text : COLORS.light.text,
+      }}
+    >
+      <div className="container mx-auto px-6">
+        <motion.div
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={ANIMATIONS.staggerContainer}
+          className="max-w-4xl mx-auto"
+        >
+          <motion.div
+            variants={ANIMATIONS.fadeInUp}
+            className="mb-12 text-center"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 inline-block relative">
+              {PERSONAL_INFO.bio.title}
+              <span
+                className="absolute -bottom-2 left-0 w-full h-1 rounded-full"
+                style={{
+                  backgroundColor: darkMode
+                    ? COLORS.dark.primary
+                    : COLORS.light.primary,
+                }}
+              ></span>
+            </h2>
+          </motion.div>
 
-      <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <motion.div
+              variants={ANIMATIONS.fadeInLeft}
+              className="relative group"
+            >
+              <div
+                className="absolute inset-0 rounded-2xl transform translate-x-4 translate-y-4 transition-transform duration-300 group-hover:translate-x-2 group-hover:translate-y-2"
+                style={{
+                  border: `2px solid ${
+                    darkMode ? COLORS.dark.primary : COLORS.light.primary
+                  }`,
+                  zIndex: 0,
+                }}
+              ></div>
+              <div className="relative z-10 rounded-2xl overflow-hidden shadow-xl aspect-square bg-gray-200">
+                {/* Placeholder for profile image */}
+                <div className="w-full h-full flex items-center justify-center text-6xl bg-linear-to-br from-gray-300 to-gray-400">
+                  <img src="/profile.jpg" alt="profile-img"/>
+                    </div>
+              </div>
+            </motion.div>
 
-      <main>
-        <Hero darkMode={darkMode} />
-        <About darkMode={darkMode} />
-        <Skills darkMode={darkMode} />
-        <Projects darkMode={darkMode} />
-        <Contact darkMode={darkMode} />
-      </main>
-    </div>
+            <motion.div variants={ANIMATIONS.fadeInRight} className="space-y-6">
+              {PERSONAL_INFO.bio.paragraphs.map((paragraph, index) => (
+                <p
+                  key={index}
+                  className="text-lg leading-relaxed opacity-90"
+                  style={{
+                    color: darkMode
+                      ? COLORS.dark.textSecondary
+                      : COLORS.light.textSecondary,
+                  }}
+                >
+                  {paragraph}
+                </p>
+              ))}
+
+              <div className="pt-6 grid grid-cols-2 gap-4">
+                <div
+                  className="p-4 rounded-lg bg-opacity-50"
+                  style={{
+                    backgroundColor: darkMode
+                      ? COLORS.dark.background
+                      : COLORS.light.background,
+                  }}
+                >
+                  <h3
+                    className="font-bold text-xl mb-1"
+                    style={{
+                      color: darkMode
+                        ? COLORS.dark.primary
+                        : COLORS.light.primary,
+                    }}
+                  >
+                    1+
+                  </h3>
+                  <p className="text-sm opacity-80">Years Experience</p>
+                </div>
+                <div
+                  className="p-4 rounded-lg bg-opacity-50"
+                  style={{
+                    backgroundColor: darkMode
+                      ? COLORS.dark.background
+                      : COLORS.light.background,
+                  }}
+                >
+                  <h3
+                    className="font-bold text-xl mb-1"
+                    style={{
+                      color: darkMode
+                        ? COLORS.dark.secondary
+                        : COLORS.light.secondary,
+                    }}
+                  >
+                    2+
+                  </h3>
+                  <p className="text-sm opacity-80">Projects Completed</p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
   );
-}
+};
 
-export default App;
+export default About;
